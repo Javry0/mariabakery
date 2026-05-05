@@ -294,9 +294,18 @@ export default function MariabakeryMothersDay() {
   const selectedCardModel = cardModels.find((model) => model.id === selectedCardModelId) || cardModels[0];
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroVisible(false), 4500);
-    return () => window.clearTimeout(timer);
-  }, []);
+  document.body.style.overflow = "hidden";
+
+  const timer = window.setTimeout(() => {
+    setIntroVisible(false);
+    document.body.style.overflow = "";
+  }, 4500);
+
+  return () => {
+    window.clearTimeout(timer);
+    document.body.style.overflow = "";
+  };
+}, []);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const subtotalBeforeDiscount = cart.reduce((sum, item) => sum + item.oldPrice * item.quantity, 0);
@@ -399,8 +408,8 @@ Total a pagar: ${formatPrice(total)}`;
       `}</style>
 
       <section
-        className={`fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden bg-white px-4 transition-all duration-1000 ease-in-out ${introVisible ? "opacity-100 translate-y-0" : "intro-exit"}`}
-        aria-label="Pantalla de bienvenida con dedicatoria"
+        className={`fixed inset-0 z-[100] flex h-[100dvh] min-h-[100dvh] items-center justify-center overflow-hidden bg-white px-4 transition-all duration-1000 ease-in-out ${introVisible ? "opacity-100 translate-y-0" : "intro-exit"}`}
+  aria-label="Pantalla de bienvenida con dedicatoria"
       >
         <FloatingHearts hearts={hearts} />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
